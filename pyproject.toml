@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=45",
+requires = ["setuptools>=77.0.0",
             "setuptools_scm[toml]>=6.2",
             "wheel"]
 build-backend = 'setuptools.build_meta'
@@ -15,22 +15,25 @@ authors = [
   {name = "Steven Christe", email="steven.d.christe@nasa.gov"},
   {name = "Andrew Robbertz", email="a.robbertz@gmail.com"},
 ]
-license = {file = "LICENSE.rst"}
-requires-python = ">=3.10"
+license = "CC-BY-4.0"
+license-files = ["LICENSE.txt"]
+requires-python = ">=3.11"
 keywords = ["solarnet_metadata", "nasa mission", "space weather"]
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Natural Language :: English",
     "Operating System :: OS Independent",
     "Programming Language :: Python",
-    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
     "Intended Audience :: Science/Research",
     "Topic :: Scientific/Engineering",
     "Topic :: Scientific/Engineering :: Physics",
 ]
 dependencies = [
-  'astropy==6.1.*',
-  'numpy<2.4',
+  'astropy>=7.0',
   'pyyaml>=5.3.1',
 ]
 
@@ -56,14 +59,14 @@ test = [
 style = [
   'black==24.1.1',
   'flake8==7.0.0',
-  'rstcheck==6.2.0',
+  'rstcheck==6.3.1',
 ]
 
 [tool.setuptools.package-data]
 solarnet_metadata = ["data/*"]
 
-[tool.setuptools]
-packages = ["solarnet_metadata"]
+[tool.setuptools.packages.find]
+include = ["solarnet_metadata*"]
 
 [tool.setuptools_scm]
 write_to = "solarnet_metadata/_version.py"
