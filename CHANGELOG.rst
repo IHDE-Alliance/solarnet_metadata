@@ -3,6 +3,13 @@ This project uses `semantic versioning <https://semver.org>`_.
 Latest
 ======
 
+
+3.3.2
+======
+* Dropped support for Python 3.10 (end-of-life); the minimum supported version is now Python 3.11. Added support and CI testing for Python 3.14.
+* Removed the ``astropy==6.1.*`` and ``numpy<2.4`` pins; the package now requires ``astropy>=7.0``.
+* Updated CI workflows, Read the Docs configuration, and development dependency pins to current releases.
+
 3.3.1
 =====
 * Extended Level P (Appendix 9) to include "pseudo-components" to allow specification of non-parameter values such as estimated parameter errors, flags, etc., with a default pseudo-component definition for the chi square values (for backwards compatibility).
