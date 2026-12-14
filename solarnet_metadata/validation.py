@@ -10,6 +10,41 @@ from solarnet_metadata.util import DATA_TYPE_MAP
 
 logger = logging.getLogger(__name__)
 
+KNOWN_INSTRUMENTS_FILE = Path(__file__).parent / "data" / "known_instruments.txt"
+
+
+def _load_known_instruments() -> set:
+    with open(KNOWN_INSTRUMENTS_FILE, encoding="utf-8") as f:
+        return {
+            line.strip().upper()
+            for line in f
+            if line.strip() and not line.lstrip().startswith("#")
+        }
+
+
+def check_instrument(header: fits.Header) -> List[str]:
+    """Remind the user to register if the instrument is not a known SOLARNET instrument."""
+    instrume = header.get("INSTRUME")
+    if not isinstance(instrume, str) or not instrume.strip():
+        return []
+    # Key is MISSION/OBSRVTRY/TELESCOP/INSTRUME, skipping missing keywords
+    parts = [
+        str(header.get(kw)).strip()
+        for kw in ("MISSION", "OBSRVTRY", "TELESCOP", "INSTRUME")
+        if header.get(kw) is not None and str(header.get(kw)).strip()
+    ]
+    instrument_key = "/".join(parts)
+    if instrument_key.upper() in _load_known_instruments():
+        return []
+    message = (
+        f"Instrument '{instrument_key}' is not in the list of instruments known to follow the "
+        "SOLARNET recommendations. Please contact prits-group@astro.uio.no or create an "
+        "issue at https://github.com/IHDE-Alliance/solarnet_metadata to have it added."
+    )
+    print(message)
+    return [message]
+
+
 __all__ = [
     "validate_file",
     "validate_header",
@@ -154,6 +189,8 @@ def validate_header(
     is_obs, obs_findings = check_obs_hdu(header, is_obs)
     validation_findings.extend(obs_findings)
 
+    validation_findings.extend(check_instrument(header))
+
     # Get subset of Required Attributes
     required_attributes = schema.get_required_keywords(primary=is_primary, obs=is_obs)
     # Verify that all Required Attributes are present
@@ -213,7 +250,6 @@ def validate_header(
 
         # Validate Date Type
         if warn_data_type and keyword and keyword.strip() != "":
-
             # check the data type of the keyword
             findings = validate_fits_keyword_data_type(
                 keyword=keyword,

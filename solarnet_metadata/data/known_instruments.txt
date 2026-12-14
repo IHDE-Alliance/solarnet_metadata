@@ -1,0 +1,16 @@
+# Instruments known to follow the SOLARNET metadata recommendations.
+# One entry per line: MISSION/OBSRVTRY/TELESCOP/INSTRUME (no spaces around slashes;
+# omit missing keywords without leaving an extra slash). Lines starting with '#' are ignored.
+Solar Orbiter/SPICE
+CHROMIS
+CRISP
+COMP-S
+SCD
+SAMNET
+HiFI
+GFPI
+USET
+SOAP
+IBIS-A
+MeDDEA
+MUSE
