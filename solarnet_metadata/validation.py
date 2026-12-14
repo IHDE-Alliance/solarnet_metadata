@@ -3,6 +3,7 @@ import re
 from pathlib import Path
 from typing import Any, List, Optional, Tuple
 
+import yaml
 from astropy.io import fits
 
 from solarnet_metadata.schema import SOLARNETSchema
@@ -10,16 +11,21 @@ from solarnet_metadata.util import DATA_TYPE_MAP
 
 logger = logging.getLogger(__name__)
 
-KNOWN_INSTRUMENTS_FILE = Path(__file__).parent / "data" / "known_instruments.txt"
+KNOWN_INSTRUMENTS_FILE = Path(__file__).parent / "data" / "known_instruments.yaml"
+CONTEXT_KEYWORDS = ("MISSION", "OBSRVTRY", "TELESCOP", "INSTRUME")
 
 
-def _load_known_instruments() -> set:
+def _load_known_instruments() -> dict:
     with open(KNOWN_INSTRUMENTS_FILE, encoding="utf-8") as f:
-        return {
-            line.strip().upper()
-            for line in f
-            if line.strip() and not line.lstrip().startswith("#")
-        }
+        return yaml.safe_load(f) or {}
+
+
+def _non_blank(values: dict) -> dict:
+    return {
+        kw: str(values[kw]).strip().upper()
+        for kw in CONTEXT_KEYWORDS
+        if values.get(kw) is not None and str(values[kw]).strip()
+    }
 
 
 def check_instrument(header: fits.Header) -> List[str]:
@@ -27,15 +33,13 @@ def check_instrument(header: fits.Header) -> List[str]:
     instrume = header.get("INSTRUME")
     if not isinstance(instrume, str) or not instrume.strip():
         return []
-    # Key is MISSION/OBSRVTRY/TELESCOP/INSTRUME, skipping missing keywords
-    parts = [
-        str(header.get(kw)).strip()
-        for kw in ("MISSION", "OBSRVTRY", "TELESCOP", "INSTRUME")
-        if header.get(kw) is not None and str(header.get(kw)).strip()
-    ]
-    instrument_key = "/".join(parts)
-    if instrument_key.upper() in _load_known_instruments():
+    header_context = _non_blank(header)
+    if any(
+        _non_blank(entry) == header_context
+        for entry in _load_known_instruments().values()
+    ):
         return []
+    instrument_key = "/".join(str(header[kw]).strip() for kw in header_context)
     message = (
         f"Instrument '{instrument_key}' is not in the list of instruments known to follow the "
         "SOLARNET recommendations. Please contact prits-group@astro.uio.no or create an "

@@ -1,0 +1,33 @@
+# Instruments known to follow the SOLARNET metadata recommendations.
+# Each key is a unique identifier (normally the INSTRUME value, shortened/disambiguated
+# when INSTRUME alone is ambiguous). Each entry lists the non-blank INSTRUME, MISSION,
+# OBSRVTRY and TELESCOP keywords; omit keywords that are blank/missing.
+SPICE:
+  INSTRUME: SPICE
+  MISSION: Solar Orbiter
+CHROMIS:
+  INSTRUME: CHROMIS
+CRISP:
+  INSTRUME: CRISP
+  OBSRVTRY: Observatorio del Roque de los Muchachos (ORM)
+  TELESCOP: Swedish 1-meter Solar Telescope (SST)
+COMP-S:
+  INSTRUME: COMP-S
+SCD:
+  INSTRUME: SCD
+SAMNET:
+  INSTRUME: SAMNET
+HiFI:
+  INSTRUME: HiFI
+GFPI:
+  INSTRUME: GFPI
+USET:
+  INSTRUME: USET
+SOAP:
+  INSTRUME: SOAP
+IBIS-A:
+  INSTRUME: IBIS-A
+MeDDEA:
+  INSTRUME: MeDDEA
+MUSE:
+  INSTRUME: MUSE
