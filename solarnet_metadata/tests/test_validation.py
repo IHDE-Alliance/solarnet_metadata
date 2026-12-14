@@ -5,8 +5,10 @@ from pathlib import Path
 import pytest
 from astropy.io import fits
 
+from solarnet_metadata import validation
 from solarnet_metadata.schema import SOLARNETSchema
 from solarnet_metadata.validation import (
+    check_instrument,
     check_obs_hdu,
     validate_file,
     validate_fits_keyword_data_type,
@@ -599,3 +601,41 @@ def test_validate_file(
                 assert any(
                     pattern in finding for finding in findings
                 ), f"Pattern '{pattern}' not found in findings: {findings}"
+
+
+@pytest.mark.parametrize(
+    "header_dict, expect_reminder",
+    [
+        # Exact match on all registered keywords (case-insensitive)
+        ({"INSTRUME": "spice", "MISSION": "solar orbiter"}, False),
+        # Same INSTRUME, but the extra MISSION is not registered for this entry
+        ({"INSTRUME": "TESTCAM", "MISSION": "Other"}, True),
+        # Same INSTRUME with the registered OBSRVTRY/TELESCOP
+        ({"INSTRUME": "TESTCAM", "OBSRVTRY": "Obs", "TELESCOP": "Tel"}, False),
+        # Same INSTRUME and OBSRVTRY, but TELESCOP is missing
+        ({"INSTRUME": "TESTCAM", "OBSRVTRY": "Obs"}, True),
+        # Blank values are ignored, so this matches the bare entry
+        ({"INSTRUME": "BARE", "MISSION": "  "}, False),
+        # Unknown instrument
+        ({"INSTRUME": "UNKNOWN"}, True),
+        # No INSTRUME: check is skipped
+        ({"MISSION": "Solar Orbiter"}, False),
+    ],
+)
+def test_check_instrument(tmp_path, monkeypatch, capsys, header_dict, expect_reminder):
+    known = tmp_path / "known_instruments.yaml"
+    known.write_text(
+        "SPICE:\n  INSTRUME: SPICE\n  MISSION: Solar Orbiter\n"
+        "TESTCAM:\n  INSTRUME: TESTCAM\n  OBSRVTRY: Obs\n  TELESCOP: Tel\n"
+        "BARE:\n  INSTRUME: BARE\n"
+    )
+    monkeypatch.setattr(validation, "KNOWN_INSTRUMENTS_FILE", known)
+
+    findings = check_instrument(fits.Header(header_dict))
+
+    if expect_reminder:
+        assert len(findings) == 1
+        assert "prits-group@astro.uio.no" in findings[0]
+        assert "prits-group@astro.uio.no" in capsys.readouterr().out
+    else:
+        assert findings == []
