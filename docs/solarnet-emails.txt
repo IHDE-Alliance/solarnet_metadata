@@ -88,15 +88,16 @@ UNI GRAZ:
 wolfgang.hirtenfellner-polanec@uni-graz.at	Wolfgang Hirtenfellner-Polanec
 
 USA:
-adavey@nso.edu					Alisdair Davey
-kreardon@nso.edu				Kevin Reardon
-william.t.thompson@nasa.gov			Bill Thompson
-joeh@virtualsolar.org				Joe Hourcle
-therese.a.kucera@nasa.gov                       Terry Kucera
-a.robbertz@gmail.com                            Andrew Robbertz
-Andrew.Robbertz@gd-ms.com                       Andrew Robbertz
-jack.ireland-1@nasa.gov                         Jack Ireland
-steven.d.christe@nasa.gov                       Steven Christe
+adavey@nso.edu					             Alisdair Davey
+kreardon@nso.edu				             Kevin Reardon
+william.t.thompson@nasa.gov			     Bill Thompson
+joeh@virtualsolar.org				         Joe Hourcle
+therese.a.kucera@nasa.gov            Terry Kucera
+a.robbertz@gmail.com                 Andrew Robbertz
+Andrew.Robbertz@gd-ms.com            Andrew Robbertz
+jack.ireland-1@nasa.gov              Jack Ireland
+steven.d.christe@nasa.gov            Steven Christe
+dereklamb@boulder.swri.edu           Derek Lamb
 
 UIO:
 terje.fredvik@astro.uio.no			Terje Fredvik
