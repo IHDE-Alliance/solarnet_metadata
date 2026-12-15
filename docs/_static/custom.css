@@ -47,3 +47,8 @@ div.related ul {
 div.related li {
     display: inline;
 }
+
+/* Extra space below the Quick Search box so the sidebar can scroll it higher */
+div.sphinxsidebar #searchbox {
+    padding-bottom: 30vh;
+}

@@ -2,7 +2,10 @@ This project uses `semantic versioning <https://semver.org>`_.
 
 Latest
 ======
-
+* Sidebar Navigation Improvements:
+    * Expand sidebar sub-headings across all pages by setting `sidebar_collapse` to `False` in `docs/conf.py`. Per-section depth is controlled by `:maxdepth:` in `docs/index.rst`.
+    * Keep the left sidebar's scroll position when navigating between pages, using the new `docs/_static/sidebar_scroll.js` (registered via `html_js_files` in `docs/conf.py`). Position is stored in `sessionStorage`, so it persists per tab.
+    * Add `30vh` of padding below the Quick Search box in `docs/_static/custom.css` so the sidebar can scroll the search box higher on screen.
 
 3.3.2
 ======
