@@ -59,6 +59,9 @@ source_suffix = {
     ".md": "markdown",
 }
 
+# Enable {{ variable }} substitutions in MyST markdown
+myst_enable_extensions = ["substitution"]
+
 # GraphViz configuration
 graphviz_output_format = "svg"  # 'svg' for HTML, 'png' for PDF
 
@@ -155,7 +158,10 @@ files_to_annotate = [
     "appendix-9.md",
 ]
 # Process all the documentation files to extract and index keywords
-process_documentation_files(files_to_annotate)
+solarnet_keywords = process_documentation_files(files_to_annotate)
+
+# Make the keyword count available to the docs as {{ keyword_count }}
+myst_substitutions = {"keyword_count": str(len(solarnet_keywords))}
 
 # -- Custom role for code indexing -------------------------------------------
 

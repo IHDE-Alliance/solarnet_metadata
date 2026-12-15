@@ -24,4 +24,4 @@ Keyword requirements are defined as:
 
 [^footnote-18]: Some of the WCS keywords defined in these papers are also defined in the FITS standard Table 22
 
-Number of keywords: 223
+Number of keywords: {{ keyword_count }}
