@@ -8,6 +8,7 @@ from astropy.io import fits
 from solarnet_metadata.schema import SOLARNETSchema
 from solarnet_metadata.validation import (
     check_obs_hdu,
+    get_keyword_info,
     validate_file,
     validate_fits_keyword_data_type,
     validate_fits_keyword_value_comment,
@@ -254,6 +255,32 @@ def test_validate_fits_keyword_data_type(
         keyword=keyword, value=value, schema=mock_schema
     )
     assert findings == expected_findings
+
+
+@pytest.mark.parametrize(
+    "keyword, expected_key",
+    [
+        # Exact match on an attribute_key entry
+        ("NAXIS", "NAXIS"),
+        ("AUTHOR", "AUTHOR"),
+        # Pattern match on an indexed keyword resolves to its template entry
+        ("PATTERN1", "PATTERNn"),
+        ("PATTERN9", "PATTERNn"),
+        ("OPT_PTR2", "OPT_PTRn"),
+        # Pattern must match the whole keyword, with the index in [1-9]
+        ("PATTERN0", None),
+        ("XPATTERN1", None),
+        # No exact or pattern match
+        ("UNKNOWN", None),
+    ],
+)
+def test_get_keyword_info(mock_schema, keyword, expected_key):
+    keyword_info = get_keyword_info(mock_schema, keyword)
+
+    if expected_key is None:
+        assert keyword_info is None
+    else:
+        assert keyword_info == MOCK_SCHEMA["attribute_key"][expected_key]
 
 
 @pytest.mark.parametrize(

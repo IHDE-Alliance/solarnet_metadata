@@ -16,6 +16,7 @@
 #     - `str`: String                   -> Python str
 #     - `date`: ISO Format String       -> Python datetime.datetime
 #   - default: The default value of the attribute. (`null` if no default value)
+#   - deprecated: Indicates whether the attribute is deprecated or not. (`true` or `false`)
 #   - description: A description of the attribute.
 #   - human_readable: A human-readable description of the attribute. (used as default comment)
 #   - pattern: A regular expression pattern for attributes with variable indices (e.g., NAXISn, CTYPEia). (optional)
