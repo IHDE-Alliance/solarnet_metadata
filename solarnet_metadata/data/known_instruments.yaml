@@ -31,3 +31,27 @@ MeDDEA:
   INSTRUME: MeDDEA
 MUSE:
   INSTRUME: MUSE
+ZIMPOL3/Gregory:
+  INSTRUME: ZIMPOL3
+  TELESCOP: Gregory IRSOL
+ZIMPOL3/IRSOL:
+  INSTRUME: ZIMPOL
+  TELESCOP: IRSOL
+CubIXSS:
+  INSTRUME: CubIXSS
+DKIST/VBI:
+  INSTRUME: VBI
+  TELESCOP: Daniel K. Inouye Solar Telescope
+  OBSRVTRY: Haleakala High Altitude Observatory Site
+DKIST/VISP:
+  INSTRUME: VISP
+  TELESCOP: Daniel K. Inouye Solar Telescope
+  OBSRVTRY: Haleakala High Altitude Observatory Site
+DKIST/DL-NIRSP:
+  INSTRUME: DL-NIRSP
+  TELESCOP: Daniel K. Inouye Solar Telescope
+  OBSRVTRY: Haleakala High Altitude Observatory Site
+DKIST/CRYO-NIRSP:
+  INSTRUME: CRYO-NIRSP
+  TELESCOP: Daniel K. Inouye Solar Telescope
+  OBSRVTRY: Haleakala High Altitude Observatory Site
