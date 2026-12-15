@@ -19,9 +19,7 @@ The SOLARNET Metadata Recommendations project is the originating organization. T
 
 ## History and use
 
-The convention is documented in the SOLARNET Metadata Recommendations, version 1.4 (March 2021), and is described in more detail in the later versions of that document. Its exact first use in a FITS file has not been established; the approximate date of first use is no later than 2021, the earliest dated documentation presently identified.
-
-The convention is documented as being used by CHROMIS FITS data available through the [Stockholm SST Archive](https://dubshen.astro.su.se/sst_archive/). A relevant description of the CHROMIS/CRISP processing pipeline is Löfdahl et al. (2021), [SSTRED: Data- and metadata-processing pipeline for CHROMIS and CRISP](https://ui.adsabs.harvard.edu/abs/2021A%26A...653A..68L/abstract). The SOLARNET documentation gives a CHROMIS example in which measured values depend on time and subfield size.
+The first use in a FITS file was by the Swedish Solar Telescope CHROMIS/CRISP (CRISPRED) pipeline and the ESA Solar Orbiter SPICE pipeline in 2021. A relevant description of the CHROMIS/CRISP processing pipeline is Löfdahl et al. (2021), [SSTRED: Data- and metadata-processing pipeline for CHROMIS and CRISP](https://ui.adsabs.harvard.edu/abs/2021A%26A...653A..68L/abstract). The SOLARNET documentation gives a CHROMIS example in which measured values depend on time and subfield size. The convention will also be used by the NASA MUSE (Multi-Slit Solar Explorer) pipeline.
 
 ## 1. Purpose and scope
 
@@ -29,9 +27,9 @@ An observation may have associated measurements or metadata that vary across tim
 
 An extension of the convention also permits any keyword to be represented by an array even when its values have no coordinate association with the referring HDU. This may be used to represent e.g. an array of instrument settings, a list of packet identifiers, or a set of measurements that are not associated with any particular point in the referring data.
 
-The convention adds no new FITS data encoding. It uses FITS header keywords, binary-table columns or image extensions, and (where used) FITS WCS coordinate descriptions. FITS files using it must otherwise conform to the FITS Standard and applicable WCS standards. In its original SOLARNET profile, a referring HDU uses the mechanism when its `SOLARNET` keyword has a non-zero value; as described here does not require other SOLARNET metadata.
+The convention adds no new FITS data encoding. It uses FITS header keywords, binary-table columns or image extensions, and (where used) FITS WCS coordinate descriptions. FITS files using it must otherwise conform to the FITS Standard and applicable WCS standards.
 
-A value may be numeric or string-valued. The convention does not prescribe units, physical meanings, or a method for calculating an optional representative scalar value in the referring header; these are defined by the data producer.
+Values may be numeric or string-valued. The convention does not prescribe units, physical meanings, or a method for calculating an optional representative scalar value in the referring header; these are defined by the data producer.
 
 ## 2. Terms
 
@@ -53,14 +51,14 @@ EXTNAME;KEYWORD[,KEYWORD[tag]...]
 A comma may be followed by another `EXTNAME;` group to identify a different binary-table extension. For example:
 
 ```text
-VAR_KEYS = 'VAR-EXT-1;KEYWD_1,KEYWD_2[He_I_He_II],VAR-EXT-2;KEYWD_3'
+VAR_KEYS = 'VAR-EXT-1;KEYWD_1,KEYWD_2[He_I_He_II], VAR-EXT-2;KEYWD_3'
 ```
 
-This declares `KEYWD_1` and `KEYWD_2[He_I_He_II]` in the binary-table extension whose `EXTNAME` is `VAR-EXT-1`, and `KEYWD_3` in the extension whose `EXTNAME` is `VAR-EXT-2`.
+This declares `KEYWD_1` and `KEYWD_2` (the latter tagged with [He_I_He_II], so other referring HDUs may store their values for the same keyword in the same binary table extension) in the binary-table extension `VAR-EXT-1`, and `KEYWD_3` in the binary table extension `VAR-EXT-2`.
 
-Spaces in the `VAR_KEYS` value are ignored when interpreting the declaration. The `EXTNAME` shall identify the intended extension unambiguously within the file. The keyword name and optional tag together shall identify exactly one value column or image extension for that declaration.
+Spaces in the `VAR_KEYS` value, except inside tags, are ignored when interpreting the declaration. The `EXTNAME` shall identify the intended extension unambiguously within the file. The keyword name and optional tag together shall identify exactly one value column or image extension for that declaration.
 
-A tag is optional. It is a string enclosed in square brackets immediately following the keyword name. The tag shall not contain a semicolon, comma, or square bracket. A tag has no intrinsic meaning to a reader; its purpose is only to distinguish values. Producers may choose tags freely. Deriving a tag from one or more referring HDU names can make files easier to interpret.
+A tag is optional. It is a string enclosed in square brackets immediately following the keyword name. The tag shall not contain a semicolon, comma, or square bracket, but may otherwise be chosen freely. A tag has no intrinsic meaning; its purpose is only to distinguish columns relating to the same keyword name by separate referring HDUs, when necessary.
 
 The `VAR_KEYS` value may use the FITS CONTINUE Long String Keyword Convention if it does not fit in one header card. The CONTINUE convention shall not be used for `TTYPEn` values: `TTYPEn` is defined by the FITS Standard and is not a long-string keyword under this convention.
 
@@ -80,7 +78,7 @@ The WCS metadata for the value column describes the coordinates of its values. C
 
 For a point in the referring data, a reader shall:
 
-1. Evaluate the referring HDU's WCS to obtain its world-coordinate values.
+1. Evaluate the referring HDU's WCS description to obtain its world-coordinate values.
 2. Select the coordinates shared with the value column, matching by coordinate type/name rather than axis number.
 3. Apply the value column's WCS to locate the corresponding position in the value array.
 4. Obtain the value or values at that position, using the interpolation required by the applicable FITS WCS rules where interpolation is needed.
