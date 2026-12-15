@@ -76,6 +76,8 @@ html_theme_options = {
     # Toc options
     "fixed_sidebar": True,
     "sidebar_width": "350px",
+    # Expand sidebar sub-headings for all sections; depth is set per toctree via :maxdepth: in index.rst
+    "sidebar_collapse": False,
     "body_max_width": "none",
     "page_width": "95%",
     "show_relbars": True,
@@ -93,6 +95,11 @@ html_css_files = [
     "custom.css",
     "wide_navbar.css",
     "class_new_highlight.css",
+]
+
+# Keeps the left sidebar scroll position when navigating between pages
+html_js_files = [
+    "sidebar_scroll.js",
 ]
 
 # -- Options for LaTeX output ---------------------------------------------
