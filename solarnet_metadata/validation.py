@@ -100,9 +100,7 @@ def validate_file(
     return file_findings
 
 
-def get_keyword_info(
-    schema: SOLARNETSchema, keyword: str
-) -> Optional[Dict[str, Any]]:
+def get_keyword_info(schema: SOLARNETSchema, keyword: str) -> Optional[Dict[str, Any]]:
     """
     Look up the schema information for a FITS keyword.
 
@@ -249,7 +247,7 @@ def validate_header(
     for keyword, value, comment in header.cards:
         # Get Keyword Info from Schema, if available
         keyword_info = get_keyword_info(schema, keyword)
-        
+
         # Check for Deprecation of the Keyword
         if keyword_info and keyword_info.get("deprecated") is True:
             validation_findings.append(f"Deprecated keyword present: {keyword}")
