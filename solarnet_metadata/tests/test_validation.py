@@ -460,6 +460,15 @@ def test_validate_header(
     assert findings == expected_findings
 
 
+def test_validate_header_reports_deprecated_pattern_keyword():
+    header = fits.Header()
+    header["CROTA1"] = 1.0
+
+    findings = validate_header(header=header)
+
+    assert "Deprecated keyword present: CROTA1" in findings
+
+
 def create_test_fits_file(primary_header_dict, data_headers_list=None, filepath=None):
     """Create a test FITS file with specified headers."""
     # Create primary HDU

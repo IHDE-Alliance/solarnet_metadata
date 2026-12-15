@@ -200,6 +200,16 @@ def validate_header(
 
     # Validate all of the existing keywords in the header
     for keyword, value, comment in header.cards:
+        keyword_info = schema.attribute_key.get(keyword)
+        if keyword_info is None:
+            for info in schema.attribute_key.values():
+                pattern = info.get("pattern")
+                if pattern and re.fullmatch(pattern, keyword):
+                    keyword_info = info
+                    break
+        if keyword_info and keyword_info.get("deprecated") is True:
+            validation_findings.append(f"Deprecated keyword present: {keyword}")
+
         # Validate each keyword, value, comment set
         findings = validate_fits_keyword_value_comment(
             keyword,
@@ -213,7 +223,6 @@ def validate_header(
 
         # Validate Date Type
         if warn_data_type and keyword and keyword.strip() != "":
-
             # check the data type of the keyword
             findings = validate_fits_keyword_data_type(
                 keyword=keyword,

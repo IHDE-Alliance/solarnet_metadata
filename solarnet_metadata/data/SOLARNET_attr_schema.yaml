@@ -392,6 +392,7 @@ attribute_key:
     pattern: CROTA(?P<i>[1-9])?(?P<a>[A-Z])?
     data_type: float
     default: null
+    deprecated: true
     description: DEPRECATED in favor of the newer formalisms that use the CDi_j or PCi_j keywords to define the rotation.
     human_readable: DEPRECATED coordinate rotation
     required: optional # Fundamental WCS coordinate keywords (sections 3)
