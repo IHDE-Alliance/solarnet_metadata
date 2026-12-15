@@ -167,13 +167,17 @@ def generate_keyword_csv(solarnet_keywords, output_path):
                 if keyword_references
                 else ""
             )
+            valid_values = data.get("valid_values") or []
             writer.writerow(
                 [
-                    f"`{keyword}`",
-                    f"`{data['origin']}`",
-                    data["description"],
-                    f"`{data['required']}`",
-                    formatted_refs,
+                    f"`{keyword}`",                                     # Keyword
+                    f"`{data['origin']}`",                              # Origin
+                    f"`{data['required']}`",                            # Required
+                    "deprecated" if data.get("deprecated") else "",     # Deprecated
+                    f"`{data['data_type']}`",                           # Data Type
+                    data["description"],                                # Description
+                    ", ".join(f"`{value}`" for value in valid_values),  # Valid Values
+                    formatted_refs,                                     # Section References
                 ]
             )
 

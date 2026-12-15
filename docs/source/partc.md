@@ -15,10 +15,10 @@ Keyword requirements are defined as:
 - `obs`: Required for observation headers
 - `optional`: Optional
 
-```{csv-table} Solarnet keywords
+```{csv-table} **Solarnet Keywords**
 :header: >
-:   "Keyword", "Origin", "Description", "Required", "Section Reference"
-:widths: 5 5 30 5 15
+:   "Keyword", "Origin", "Required", "Deprecated", "Data Type", "Description", "Valid Values", "Section Reference"
+:widths: 5 4 5 5 5 35 8 12
 :file: solarnet_keyword_list.csv
 ```
 
