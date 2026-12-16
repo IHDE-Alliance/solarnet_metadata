@@ -1,7 +1,7 @@
 import logging
 import re
 from pathlib import Path
-from typing import Any, List, Optional, Tuple
+from typing import Any, Dict, List, Optional, Tuple
 
 from astropy.io import fits
 
@@ -14,6 +14,7 @@ __all__ = [
     "validate_file",
     "validate_header",
     "check_obs_hdu",
+    "get_keyword_info",
     "validate_fits_keyword_value_comment",
     "validate_fits_keyword_data_type",
 ]
@@ -97,6 +98,50 @@ def validate_file(
 
     # Combine findings from both headers
     return file_findings
+
+
+def get_keyword_info(schema: SOLARNETSchema, keyword: str) -> Optional[Dict[str, Any]]:
+    """
+    Look up the schema information for a FITS keyword.
+
+    The lookup is performed in two steps:
+
+    1. An exact match on ``keyword`` in the schema's ``attribute_key`` section.
+    2. If there is no exact match, each ``attribute_key`` entry that defines a
+       ``pattern`` is tested in turn using ``re.fullmatch``. The first entry whose
+       pattern matches the entire keyword is returned.
+
+    The pattern step allows indexed keywords (for example ``NAXIS1`` or ``CROTA2``)
+    to share the schema entry of their template keyword (``NAXISn`` or ``CROTAn``).
+
+    Parameters
+    ----------
+    schema : SOLARNETSchema
+        The schema to search for keyword information.
+    keyword : str
+        The FITS keyword to look up. Matching is case-sensitive, so the keyword
+        should be uppercase as it appears in the FITS header.
+
+    Returns
+    -------
+    keyword_info : Optional[Dict[str, Any]]
+        The schema entry for the keyword, or the entry of the first pattern that
+        matches it. ``None`` if neither an exact nor a pattern match is found.
+
+    Notes
+    -----
+    Pattern entries are checked in the order they appear in the schema's
+    ``attribute_key`` mapping, so if more than one pattern matches a keyword,
+    the earlier entry is returned. Entries without a ``pattern`` are skipped
+    during the pattern search.
+    """
+    keyword_info = schema.attribute_key.get(keyword)
+    if keyword_info is None:
+        for info in schema.attribute_key.values():
+            pattern = info.get("pattern")
+            if pattern and re.fullmatch(pattern, keyword):
+                return info
+    return keyword_info
 
 
 def validate_header(
@@ -200,6 +245,13 @@ def validate_header(
 
     # Validate all of the existing keywords in the header
     for keyword, value, comment in header.cards:
+        # Get Keyword Info from Schema, if available
+        keyword_info = get_keyword_info(schema, keyword)
+
+        # Check for Deprecation of the Keyword
+        if keyword_info and keyword_info.get("deprecated") is True:
+            validation_findings.append(f"Deprecated keyword present: {keyword}")
+
         # Validate each keyword, value, comment set
         findings = validate_fits_keyword_value_comment(
             keyword,
@@ -208,17 +260,18 @@ def validate_header(
             warn_empty_keyword=warn_empty_keyword,
             warn_no_comment=warn_no_comment,
             schema=schema,
+            keyword_info=keyword_info,
         )
         validation_findings.extend(findings)
 
         # Validate Date Type
         if warn_data_type and keyword and keyword.strip() != "":
-
             # check the data type of the keyword
             findings = validate_fits_keyword_data_type(
                 keyword=keyword,
                 value=value,
                 schema=schema,
+                keyword_info=keyword_info,
             )
             validation_findings.extend(findings)
 
@@ -286,6 +339,7 @@ def validate_fits_keyword_value_comment(
     warn_empty_keyword: bool = False,
     warn_no_comment: bool = False,
     schema: Optional[SOLARNETSchema] = None,
+    keyword_info: Optional[Dict[str, Any]] = None,
 ) -> List[str]:
     """
     Validates a FITS keyword, value, and comment set according to FITS standard requirements.
@@ -313,6 +367,9 @@ def validate_fits_keyword_value_comment(
         Whether to add a warning if the comment is empty.
     schema : Optional[SOLARNETSchema], default None
         The schema to validate against. If None, the default SOLARNET schema is used.
+    keyword_info : Optional[Dict[str, Any]], default None
+        The schema information for the keyword, as returned by `get_keyword_info`.
+        If None, it is looked up from the schema.
 
     Returns
     -------
@@ -388,9 +445,10 @@ def validate_fits_keyword_value_comment(
                 )
 
     # Check for Valid Values in the Schema
-    attribute_key = schema.attribute_key
-    if keyword in attribute_key:
-        valid_values = attribute_key[keyword].get("valid_values", None)
+    if keyword_info is None:
+        keyword_info = get_keyword_info(schema, keyword)
+    if keyword_info:
+        valid_values = keyword_info.get("valid_values", None)
         if valid_values and value not in valid_values:
             findings.append(
                 f"Value '{value}' for keyword '{keyword}' is not in the list of valid values: {valid_values}."
@@ -403,6 +461,7 @@ def validate_fits_keyword_data_type(
     keyword: str,
     value: Any,
     schema: Optional[SOLARNETSchema] = None,
+    keyword_info: Optional[Dict[str, Any]] = None,
 ) -> List[str]:
     """
     Validates the data type of a FITS keyword value.
@@ -415,6 +474,9 @@ def validate_fits_keyword_data_type(
         The value associated with the keyword.
     data_type : str
         The expected data type of the value.
+    keyword_info : Optional[Dict[str, Any]], default None
+        The schema information for the keyword, as returned by `get_keyword_info`.
+        If None, it is looked up from the schema.
 
     Returns
     -------
@@ -429,21 +491,12 @@ def validate_fits_keyword_data_type(
     findings = []
 
     # Check if the keyword is in the schema
-    keyword_info = schema.attribute_key.get(keyword, None)
+    if keyword_info is None:
+        keyword_info = get_keyword_info(schema, keyword)
     if not keyword_info:
-        # Search for Pattern Match in the Schema
-        found_match = False
-        for _, info in schema.attribute_key.items():
-            if pattern := info.get("pattern", None):
-                res = re.fullmatch(pattern, keyword)
-                if res:
-                    found_match = True
-                    keyword_info = info
-                    break
-        if not found_match:
-            findings.append(
-                f"Keyword '{keyword}' not found in the schema. Cannot Validate Data Type."
-            )
+        findings.append(
+            f"Keyword '{keyword}' not found in the schema. Cannot Validate Data Type."
+        )
 
     if keyword_info:
         # Make sure we have a data type for the keyword

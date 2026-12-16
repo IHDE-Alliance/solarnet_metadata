@@ -16,6 +16,7 @@
 #     - `str`: String                   -> Python str
 #     - `date`: ISO Format String       -> Python datetime.datetime
 #   - default: The default value of the attribute. (`null` if no default value)
+#   - deprecated: Indicates whether the attribute is deprecated or not. (`true` or `false`)
 #   - description: A description of the attribute.
 #   - human_readable: A human-readable description of the attribute. (used as default comment)
 #   - pattern: A regular expression pattern for attributes with variable indices (e.g., NAXISn, CTYPEia). (optional)
@@ -392,6 +393,7 @@ attribute_key:
     pattern: CROTA(?P<i>[1-9])?(?P<a>[A-Z])?
     data_type: float
     default: null
+    deprecated: true
     description: DEPRECATED in favor of the newer formalisms that use the CDi_j or PCi_j keywords to define the rotation.
     human_readable: DEPRECATED coordinate rotation
     required: optional # Fundamental WCS coordinate keywords (sections 3)

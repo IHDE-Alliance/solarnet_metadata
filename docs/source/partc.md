@@ -15,13 +15,13 @@ Keyword requirements are defined as:
 - `obs`: Required for observation headers
 - `optional`: Optional
 
-```{csv-table} Solarnet keywords
+```{csv-table} **Solarnet Keywords**
 :header: >
-:   "Keyword", "Origin", "Description", "Required", "Section Reference"
-:widths: 5 5 30 5 15
+:   "Keyword", "Origin", "Required", "Deprecated", "Data Type", "Description", "Valid Values", "Section Reference"
+:widths: 5 4 5 5 5 35 8 12
 :file: solarnet_keyword_list.csv
 ```
 
 [^footnote-18]: Some of the WCS keywords defined in these papers are also defined in the FITS standard Table 22
 
-Number of keywords: 223
+Number of keywords: {{ keyword_count }}
