@@ -6,7 +6,7 @@
 
 ## Registry description
 
-The Variable-keyword Convention associates values stored in another FITS HDU with a keyword in a referring HDU. The `VAR_KEYS` header keyword identifies the value-bearing binary-table columns or image extensions, optionally distinguishes multiple columns for the same keyword referenced from different HDUs with tags, and supports lookup by shared WCS coordinates or by exact pixel-to-pixel correspondence. The same mechanism supports array-valued keywords that are independent of the referring HDU's coordinates or dimensions. The convention is used in the SOLARNET Metadata Recommendations for Solar Observations.
+The Variable-keyword Convention associates values stored in another FITS HDU with a keyword in a referring HDU. The `VAR_KEYS` header keyword identifies the value-bearing binary-table columns or image extensions, optionally distinguishes multiple columns for the same keyword referenced from different HDUs with tags, and supports lookup by shared WCS coordinates or by exact pixel-to-pixel correspondence. The same mechanism supports array-valued keywords that are independent of the referring HDU's coordinates or dimensions. The convention is defined in the SOLARNET Metadata Recommendations for Solar Observations.
 
 ## Responsible parties
 
@@ -15,7 +15,7 @@ Developed as part of the SOLARNET Metadata Recommendations for Solar Observation
 - Stein Vidar Hagfors Haugan, Institute of Theoretical Astrophysics, University of Oslo
 - Terje Fredvik, Institute of Theoretical Astrophysics, University of Oslo
 
-The SOLARNET Metadata Recommendations project is the originating organization. The contacts listed for the project are `prits-group@astro.uio.no`.
+The SOLARNET Metadata Recommendations project is the originating organization. Contact `prits-group@astro.uio.no` for inquiries.
 
 ## History and use
 
@@ -151,4 +151,4 @@ Other keywords used to describe the FITS HDUs, table columns, and coordinate sys
 3. Cotton, W. D., Tody, D. and Pence, W. D. (1995), “Binary table extension to FITS,” *Astronomy and Astrophysics Supplement Series*, 113, 159–166. [ADS record](https://ui.adsabs.harvard.edu/abs/1995A%26AS..113..159C/abstract).
 4. Greisen, E. W. and Calabretta, M. R. (2002), “Representations of world coordinates in FITS,” *Astronomy & Astrophysics*, 395, 1061–1077.
 5. Löfdahl, M. G. et al. (2021), “SSTRED: Data- and metadata-processing pipeline for CHROMIS and CRISP,” *Astronomy & Astrophysics*, 653, A68. [ADS record](https://ui.adsabs.harvard.edu/abs/2021A%26A...653A..68L/abstract).
-6. [Stockholm SST Archive](https://dubshen.astro.su.se/sst_archive/), public archive of Swedish 1-m Solar Telescope observations, including CHROMIS data.
+6. [Stockholm SST Archive](https://dubshen.astro.su.se/sst_archive/), public archive of Swedish 1-m Solar Telescope observations, including CHROMIS/CRISP data.

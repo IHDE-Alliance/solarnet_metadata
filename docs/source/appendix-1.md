@@ -107,7 +107,7 @@ Of course, the referring HDU and the value column may have more than one shared 
 
 **_Example 3 – Real-life example with multi-valued keyword associated by a single shared coordinate – with table look-up of coordinates!_**
 
-As a complex, real-life example of how this mechanism can be used, we refer to CHROMIS FITS files, which contain values of R0 that are a function of time, but also a function of (two) different subfield sizes. Thus, there are two coordinates defined for the value column: time (UTC) and subfield size (WFSSZ, not a WCS coordinate). Both coordinates must be tabulated because they vary unevenly and cannot be described as linear functions of pixel coordinates. CHROMIS FITS files can be found in the SST archive at <https://dubshen.astro.su.se/sst_archive/>.
+As a complex, real-life example of how this mechanism can be used, we refer to CHROMIS FITS files, which contain values of R0 that are a function of time, but also a function of (two) different subfield sizes. Thus, there are two coordinates defined for the value column: time (UTC) and subfield size (WFSSZ, an  instrument-specific coordinate; 5 characters long to avoid clashing with standard WCS coordinate codes). Both coordinates must be tabulated because they vary unevenly and cannot be described as linear functions of pixel coordinates. CHROMIS FITS files can be found in the SST archive at <https://dubshen.astro.su.se/sst_archive/>.
 
 (appendix-ib)=
 ## Appendix I-b. Variable keywords using pixel-to-pixel association
