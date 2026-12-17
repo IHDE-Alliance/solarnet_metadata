@@ -2,7 +2,15 @@ This project uses `semantic versioning <https://semver.org>`_.
 
 Latest
 ======
-
+* Sidebar Navigation Improvements:
+    * Expand sidebar sub-headings across all pages by setting `sidebar_collapse` to `False` in `docs/conf.py`. Per-section depth is controlled by `:maxdepth:` in `docs/index.rst`.
+    * Keep the left sidebar's scroll position when navigating between pages, using the new `docs/_static/sidebar_scroll.js` (registered via `html_js_files` in `docs/conf.py`). Position is stored in `sessionStorage`, so it persists per tab.
+    * Add `30vh` of padding below the Quick Search box in `docs/_static/custom.css` so the sidebar can scroll the search box higher on screen.
+* Keyword Deprecation & Validation Improvements:
+    * Section 19 keyword table now includes Deprecated, Data Type, and Valid Values columns, reordered for readability. The keyword count is generated from the schema at build time.
+    * Schema: added a deprecated flag and marked the `CROTAia` keyword as deprecated.
+    * Validation: deprecated keywords are reported by `validate_header`. Valid-value checks now also apply to parameterized keywords (e.g., `CROTA1`).
+    * Validation: added a `get_keyword_info` helper for schema lookup, passed through to the validators as an optional parameter.
 
 3.3.2
 ======

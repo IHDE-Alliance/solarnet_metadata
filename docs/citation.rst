@@ -36,7 +36,7 @@ The latest Zenodo DOI and past versions can be found by visiting the SOLARNET Me
   :alt: DOI
 
 Other SOLARNET publications
-###########################
+---------------------------
 
 - Previous Versions:
     - Version 1.4 (March 2021) |zenodo_v1_4|

@@ -59,6 +59,9 @@ source_suffix = {
     ".md": "markdown",
 }
 
+# Enable {{ variable }} substitutions in MyST markdown
+myst_enable_extensions = ["substitution"]
+
 # GraphViz configuration
 graphviz_output_format = "svg"  # 'svg' for HTML, 'png' for PDF
 
@@ -76,6 +79,8 @@ html_theme_options = {
     # Toc options
     "fixed_sidebar": True,
     "sidebar_width": "350px",
+    # Expand sidebar sub-headings for all sections; depth is set per toctree via :maxdepth: in index.rst
+    "sidebar_collapse": False,
     "body_max_width": "none",
     "page_width": "95%",
     "show_relbars": True,
@@ -93,6 +98,11 @@ html_css_files = [
     "custom.css",
     "wide_navbar.css",
     "class_new_highlight.css",
+]
+
+# Keeps the left sidebar scroll position when navigating between pages
+html_js_files = [
+    "sidebar_scroll.js",
 ]
 
 # -- Options for LaTeX output ---------------------------------------------
@@ -155,7 +165,10 @@ files_to_annotate = [
     "appendix-9.md",
 ]
 # Process all the documentation files to extract and index keywords
-process_documentation_files(files_to_annotate)
+solarnet_keywords = process_documentation_files(files_to_annotate)
+
+# Make the keyword count available to the docs as {{ keyword_count }}
+myst_substitutions = {"keyword_count": str(len(solarnet_keywords))}
 
 # -- Custom role for code indexing -------------------------------------------
 

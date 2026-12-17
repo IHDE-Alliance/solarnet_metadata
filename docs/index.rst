@@ -41,7 +41,7 @@ Release History
 ----------------
 
 .. toctree::
-   :maxdepth: 2
+   :maxdepth: 1
 
    whatsnew/index
 
@@ -49,7 +49,7 @@ Release History
 Part A. Description of FITS Keywords
 ------------------------------------
 .. toctree::
-   :maxdepth: 3
+   :maxdepth: 2
    
    generated/parta.md
    appendix.rst
@@ -57,14 +57,14 @@ Part A. Description of FITS Keywords
 Part B. Lists of Mandatory and Optional FITS Keywords with Example Values
 -------------------------------------------------------------------------
 .. toctree::
-   :maxdepth: 3
+   :maxdepth: 2
 
    generated/partb
 
 Part C. Part C. Alphabetical listings of FITS keywords with section references
 ------------------------------------------------------------------------------
 .. toctree::
-   :maxdepth: 3
+   :maxdepth: 2
 
    generated/partc
 
@@ -86,21 +86,21 @@ API Guide
 ----------
 
 .. toctree::
-   :maxdepth: 2
+   :maxdepth: 1
 
    api
 
 Citation and Acknowledgements
 -----------------------------
 .. toctree::
-   :maxdepth: 0
+   :maxdepth: 2
 
    citation
 
 References
 ----------
 .. toctree::
-   :maxdepth: 3
+   :maxdepth: 1
 
    references
 
