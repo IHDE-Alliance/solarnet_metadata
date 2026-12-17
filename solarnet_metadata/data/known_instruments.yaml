@@ -7,6 +7,8 @@ SPICE:
   MISSION: Solar Orbiter
 CHROMIS:
   INSTRUME: CHROMIS
+  OBSRVTRY: Observatorio del Roque de los Muchachos (ORM)
+  TELESCOP: Swedish 1-meter Solar Telescope (SST)
 CRISP:
   INSTRUME: CRISP
   OBSRVTRY: Observatorio del Roque de los Muchachos (ORM)
