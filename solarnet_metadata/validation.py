@@ -1,4 +1,5 @@
 import logging
+import numbers
 import re
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
@@ -316,17 +317,17 @@ def check_obs_hdu(header: fits.Header, is_obs: bool = False) -> Tuple[bool, List
             is_obs = False
         if header["OBS_HDU"] == 1 and not is_obs:
             logger.warning(
-                f"Keyword `OBS_HDU` is set to 1, but `is_obs` given as False. Overriding `is_obs` to True. If this is not the desired behavior, please check the header `OBS_HDU`."
+                "Keyword `OBS_HDU` is set to 1, but `is_obs` given as False. Overriding `is_obs` to True. If this is not the desired behavior, please check the header `OBS_HDU`."
             )
             is_obs = True
         elif header["OBS_HDU"] == 0 and is_obs:
             logger.warning(
-                f"Keyword `OBS_HDU` is set to 0, but `is_obs` given as True. Overriding `is_obs` to False. If this is not the desired behavior, please check the header `OBS_HDU`."
+                "Keyword `OBS_HDU` is set to 0, but `is_obs` given as True. Overriding `is_obs` to False. If this is not the desired behavior, please check the header `OBS_HDU`."
             )
             is_obs = False
     elif "OBS_HDU" not in header and is_obs:
         logger.warning(
-            f"Keyword `OBS_HDU` is not present in the header, but `is_obs` given as True. Overriding `is_obs` to True. If this is not the desired behavior, please check the header `OBS_HDU`."
+            "Keyword `OBS_HDU` is not present in the header, but `is_obs` given as True. Overriding `is_obs` to True. If this is not the desired behavior, please check the header `OBS_HDU`."
         )
         is_obs = True
     return is_obs, validation_findings
@@ -512,6 +513,16 @@ def validate_fits_keyword_data_type(
         else:
             # Check if value can be cast to the expected data type
             try:
+                # int() silently truncates non-integer numbers, so reject them
+                if (
+                    data_type == "int"
+                    and isinstance(value, numbers.Real)
+                    and not isinstance(value, numbers.Integral)
+                ):
+                    raise TypeError(
+                        f"{type(value).__name__} value is not an integer and "
+                        "cannot be cast to int without losing information"
+                    )
                 DATA_TYPE_MAP[data_type](value)
             except Exception as e:
                 findings.append(

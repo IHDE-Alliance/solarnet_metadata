@@ -239,6 +239,18 @@ def test_validate_fits_keyword_value_comment(
         ("SOMEBOOL", "", []),
         # Integer to string (passes since str() succeeds)
         ("SOMESTR", 123, []),
+        # Integer is accepted for a float data type (lossless widening)
+        ("SOMEFLOAT", 5, []),
+        # Float is accepted for a float data type
+        ("SOMEFLOAT", 0.5, []),
+        # Integer is accepted for an int data type
+        ("SOMEINT", 5, []),
+        # Integer-valued float is rejected for an int data type
+        ("SOMEINT", 5.0, ["Value for 'SOMEINT' cannot be cast to data type 'int': float value is not an integer and cannot be cast to int without losing information"]),
+        # Non-integer float is rejected for an int data type
+        ("SOMEINT", 0.5, ["Value for 'SOMEINT' cannot be cast to data type 'int': float value is not an integer and cannot be cast to int without losing information"]),
+        # Non-integer string is rejected for an int data type
+        ("SOMEINT", "5.0", ["Value for 'SOMEINT' cannot be cast to data type 'int': invalid literal for int() with base 10: '5.0'"]),
         # Unknown data type
         ("SOMETYPE", "value", ["Unknown data type 'unknown' for keyword 'SOMETYPE'."]),
         # Unknown Keyword
