@@ -36,7 +36,6 @@ def test_sw_schema_invalid_params():
 def test_sw_schema_custom_layers():
     """Test Creating a Schema with Custom Layers"""
     with tempfile.TemporaryDirectory() as tmpdirname:
-
         # Create Extra Layer for Testing
         layer_content = """
         attribute_key:
