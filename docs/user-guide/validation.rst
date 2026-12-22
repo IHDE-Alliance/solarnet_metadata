@@ -134,27 +134,23 @@ Validating Keyword Format
 
 You can validate individual FITS keywords, values, and comments using the :py:func:`~solarnet_metadata.validation.validate_fits_keyword_value_comment` function:
 
-.. code-block:: python
+.. code-block:: pycon
 
-    from solarnet_metadata.validation import validate_fits_keyword_value_comment
-
-    # Example keyword, value, and comment
-    keyword = "TELESCOP"
-    value = "Solar Dynamics Observatory"
-    comment = "Telescope name"
-
-    # Validate the keyword, value, and comment
-    findings: List[str] = validate_fits_keyword_value_comment(
-        keyword=keyword, 
-        value=value, 
-        comment=comment,
-        warn_empty_keyword=True,
-        warn_no_comment=True
-    )
-    
-    print("Validation issues:")
-    for finding in findings:
-        print(finding)
+    >>> from solarnet_metadata.validation import validate_fits_keyword_value_comment
+    >>> # Example keyword, value, and comment
+    >>> keyword = "TELESCOP"
+    >>> value = "Solar Dynamics Observatory"
+    >>> comment = "Telescope name"
+    >>> # Validate the keyword, value, and comment
+    >>> findings: List[str] = validate_fits_keyword_value_comment(
+    ...     keyword=keyword, 
+    ...     value=value, 
+    ...     comment=comment,
+    ...     warn_empty_keyword=True,
+    ...     warn_no_comment=True
+    ... )
+    >>> for finding in findings:
+    ...     print(finding)
 
 
 Checking Data Types
@@ -162,25 +158,21 @@ Checking Data Types
 
 To validate the data type of a keyword value against the schema:
 
-.. code-block:: python
+.. code-block:: pycon
 
-    from solarnet_metadata.validation import validate_fits_keyword_data_type
-    from solarnet_metadata.schema import SOLARNETSchema
-
-    # Optionally, create a custom schema instance
-    custom_schema = SOLARNETSchema()
-
-    # Example keyword and value
-    keyword = "EXPTIME"
-    value = 10.5
-
-    # Validate the data type
-    findings: List[str] = validate_fits_keyword_data_type(
-        keyword=keyword,
-        value=value,
-        schema=custom_schema
-    )
-    
-    print("Data type issues:")
-    for finding in findings:
-        print(finding)
+    >>> from solarnet_metadata.validation import validate_fits_keyword_data_type
+    >>> from solarnet_metadata.schema import SOLARNETSchema
+    >>> # Optionally, create a custom schema instance
+    >>> custom_schema = SOLARNETSchema()
+    >>> # Example keyword and value
+    >>> keyword = "ROT_COMP"
+    >>> value = 0.5
+    >>> # Validate the data type
+    >>> findings: List[str] = validate_fits_keyword_data_type(
+    ...     keyword=keyword,
+    ...     value=value,
+    ...     schema=custom_schema
+    ... )
+    >>> for finding in findings:
+    ...     print(finding)
+    Value for 'ROT_COMP' cannot be cast to data type 'int': float value is not an integer and cannot be cast to int without losing information
