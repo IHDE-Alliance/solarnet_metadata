@@ -50,7 +50,7 @@ The function assumes that the FITS file is structured according to standard FITS
     fits_path = Path("/path/to/your/file.fits")
 
     # Validate the FITS file
-    validation_findings: List[str] = validate_file(fits_path)
+    validation_findings: list[str] = validate_file(fits_path)
 
     # Print the validation findings
     print("Validation issues found:")
@@ -81,7 +81,7 @@ The validation functions accept several parameters to control the validation pro
     custom_schema = SOLARNETSchema()
 
     ## Validate with all warning options enabled
-    validation_findings: List[str] = validate_file(
+    validation_findings: list[str] = validate_file(
         file_path=fits_path,
         warn_empty_keyword=True,    # Report warnings for empty keywords
         warn_no_comment=True,       # Report warnings for missing comments
@@ -115,7 +115,7 @@ Specific options available for this function include:
     # Open the FITS file and get the header
     with fits.open("/path/to/your/file.fits") as hdul:
         # Validate the primary header
-        primary_findings: List[str] = validate_header(
+        primary_findings: list[str] = validate_header(
             header=hdul[0].header,
             is_primary=True,
             is_obs=False,
@@ -142,7 +142,7 @@ You can validate individual FITS keywords, values, and comments using the :py:fu
     >>> value = "Solar Dynamics Observatory"
     >>> comment = "Telescope name"
     >>> # Validate the keyword, value, and comment
-    >>> findings: List[str] = validate_fits_keyword_value_comment(
+    >>> findings: list[str] = validate_fits_keyword_value_comment(
     ...     keyword=keyword, 
     ...     value=value, 
     ...     comment=comment,
@@ -168,7 +168,7 @@ To validate the data type of a keyword value against the schema:
     >>> keyword = "ROT_COMP"
     >>> value = 0.5
     >>> # Validate the data type
-    >>> findings: List[str] = validate_fits_keyword_data_type(
+    >>> findings: list[str] = validate_fits_keyword_data_type(
     ...     keyword=keyword,
     ...     value=value,
     ...     schema=custom_schema
