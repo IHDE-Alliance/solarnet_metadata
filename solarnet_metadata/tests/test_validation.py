@@ -1,5 +1,6 @@
 import logging
 import tempfile
+from decimal import Decimal
 from pathlib import Path
 
 import pytest
@@ -249,6 +250,8 @@ def test_validate_fits_keyword_value_comment(
         ("SOMEINT", 5.0, ["Value for 'SOMEINT' cannot be cast to data type 'int': float value is not an integer and cannot be cast to int without losing information"]),
         # Non-integer float is rejected for an int data type
         ("SOMEINT", 0.5, ["Value for 'SOMEINT' cannot be cast to data type 'int': float value is not an integer and cannot be cast to int without losing information"]),
+        # Non-integer Decimal (a Number but not a Real) is rejected for an int data type
+        ("SOMEINT", Decimal("0.5"), ["Value for 'SOMEINT' cannot be cast to data type 'int': Decimal value is not an integer and cannot be cast to int without losing information"]),
         # Non-integer string is rejected for an int data type
         ("SOMEINT", "5.0", ["Value for 'SOMEINT' cannot be cast to data type 'int': invalid literal for int() with base 10: '5.0'"]),
         # Unknown data type

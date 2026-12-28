@@ -516,7 +516,7 @@ def validate_fits_keyword_data_type(
                 # int() silently truncates non-integer numbers, so reject them
                 if (
                     data_type == "int"
-                    and isinstance(value, numbers.Real)
+                    and isinstance(value, numbers.Number)
                     and not isinstance(value, numbers.Integral)
                 ):
                     raise TypeError(
