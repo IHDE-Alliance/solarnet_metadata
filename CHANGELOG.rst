@@ -11,6 +11,12 @@ Latest
     * Schema: added a deprecated flag and marked the `CROTAia` keyword as deprecated.
     * Validation: deprecated keywords are reported by `validate_header`. Valid-value checks now also apply to parameterized keywords (e.g., `CROTA1`).
     * Validation: added a `get_keyword_info` helper for schema lookup, passed through to the validators as an optional parameter.
+* Dependency, Code Style, and Testing Updates:
+    * Removed version pins from the ``docs``, ``test``, and ``style`` extras in ``pyproject.toml``, and removed the lower bounds on the runtime ``astropy`` and ``pyyaml`` dependencies.
+    * Switched code style checks from ``black`` and ``flake8`` to ``ruff``. Lint and format settings are configured in ``pyproject.toml``, and the codestyle workflow now runs ``ruff check`` and ``ruff format --check``.
+    * Enabled doctests for the user guide. ``pycon`` examples in ``docs/user-guide`` are now run by ``pytest`` with ``pytest-doctestplus``, and the testing workflow runs ``pytest solarnet_metadata docs``.
+* Validation Fix:
+    * ``validate_fits_keyword_data_type`` now reports non-integer numbers (e.g., ``0.5``) for ``int`` keywords instead of silently truncating them to ``0``. Integer values are still accepted for ``float`` keywords.
 
 3.3.2
 ======

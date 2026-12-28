@@ -23,8 +23,8 @@ Validate Installation
 
 To validate that SOLARNET Metadata Package has been installed correctly, you can try importing the package in a Python environment:
 
-.. code-block:: python
+.. code-block:: pycon
 
-     from solarnet_metadata.validation import validate_file
-     from pathlib import Path
-     validate_file(Path("path/to/your/file.fits"))
+     >>> from solarnet_metadata.validation import validate_file
+     >>> from pathlib import Path
+     >>> validate_file(Path("path/to/your/file.fits")) # doctest: +SKIP

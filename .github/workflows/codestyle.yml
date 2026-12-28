@@ -1,5 +1,4 @@
-# This workflow will install Python dependencies, run tests, run linting, and test building docs
-name: Codestyle and Linting
+name: Codestyle and Linting with Ruff
 
 on:
   push:
@@ -11,29 +10,11 @@ on:
   schedule:
     - cron: 0 0 * * * # Scheduled run every day at midnight
 jobs:
-  build:
-
-    runs-on: ${{ matrix.platform }}
-    strategy:
-      fail-fast: false
-      matrix:
-        platform: [ubuntu-latest]
-        python-version: ['3.14']
-
+  ruff:
+    runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v4
-    - name: Set up Python ${{ matrix.python-version }}
-      uses: actions/setup-python@v5
-      with:
-        python-version: ${{ matrix.python-version }}
-    - name: Install dependencies
-      run: |
-        pip install pip setuptools wheel --upgrade
-        python -m pip install -e '.[style]'
-    - name: Lint with Black
-      run: |
-        black --check --diff solarnet_metadata
-    - name: flake8
-      run: |
-        flake8 --count solarnet_metadata
+      - uses: actions/checkout@v4
+      - uses: astral-sh/ruff-action@v3
+      - run: ruff check
+      - run: ruff format --check
 

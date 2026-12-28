@@ -168,6 +168,7 @@ def generate_keyword_csv(solarnet_keywords, output_path):
                 else ""
             )
             valid_values = data.get("valid_values") or []
+            # fmt: off
             writer.writerow(
                 [
                     f"`{keyword}`",                                     # Keyword
@@ -180,6 +181,7 @@ def generate_keyword_csv(solarnet_keywords, output_path):
                     formatted_refs,                                     # Section References
                 ]
             )
+            # fmt: on
 
 
 def process_documentation_files(files_to_process):
