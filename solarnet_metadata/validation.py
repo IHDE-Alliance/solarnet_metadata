@@ -4,12 +4,16 @@ import re
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
+import yaml
 from astropy.io import fits
 
 from solarnet_metadata.schema import SOLARNETSchema
 from solarnet_metadata.util import DATA_TYPE_MAP
 
 logger = logging.getLogger(__name__)
+
+KNOWN_INSTRUMENTS_FILE = Path(__file__).parent / "data" / "known_instruments.yaml"
+CONTEXT_KEYWORDS = ("MISSION", "OBSRVTRY", "TELESCOP", "INSTRUME")
 
 __all__ = [
     "validate_file",
@@ -19,6 +23,33 @@ __all__ = [
     "validate_fits_keyword_value_comment",
     "validate_fits_keyword_data_type",
 ]
+
+
+def _load_known_instruments() -> dict:
+    with open(KNOWN_INSTRUMENTS_FILE, encoding="utf-8") as f:
+        return yaml.safe_load(f) or {}
+
+
+def _non_blank(values: dict) -> dict:
+    """
+    Returns a dictionary containing only the non-blank values for the specified CONTEXT_KEYWORDS, forced to uppercase.
+
+    Parameters
+    ----------
+    values : dict
+        A dictionary containing keyword-value pairs, typically from a FITS header.
+
+    Returns
+    -------
+    dict
+        A dictionary containing only the non-blank values for the specified CONTEXT_KEYWORDS.
+
+    """
+    return {
+        kw: str(values[kw]).strip().upper()
+        for kw in CONTEXT_KEYWORDS
+        if values.get(kw) is not None and str(values[kw]).strip()
+    }
 
 
 def validate_file(
@@ -153,6 +184,7 @@ def validate_header(
     warn_no_comment: bool = False,
     warn_data_type: bool = False,
     warn_missing_optional: bool = False,
+    warn_known_instrument: bool = False,
     schema: Optional[SOLARNETSchema] = None,
 ) -> List[str]:
     """
@@ -180,6 +212,8 @@ def validate_header(
         Whether to validate and report warnings about incorrect data types.
     warn_missing_optional : bool, default False
         Whether to report warnings for optional keywords that aren't included.
+    warn_known_instrument : bool, default False
+        Whether to report warnings if the instrument is not in the known instruments list.
     schema : Optional[SOLARNETSchema], default None
         The schema to validate against. If None, the default SOLARNET schema is used.
 
@@ -199,6 +233,10 @@ def validate_header(
     # Check Special Keyword for `OBS_HDU` which is an int, 0 or 1
     is_obs, obs_findings = check_obs_hdu(header, is_obs)
     validation_findings.extend(obs_findings)
+
+    # Optionally, check if the CONTEXT_KEYWORDS match a known instrument in the known instruments list
+    if warn_known_instrument:
+        validation_findings.extend(check_instrument(header))
 
     # Get subset of Required Attributes
     required_attributes = schema.get_required_keywords(primary=is_primary, obs=is_obs)
@@ -331,6 +369,52 @@ def check_obs_hdu(header: fits.Header, is_obs: bool = False) -> Tuple[bool, List
         )
         is_obs = True
     return is_obs, validation_findings
+
+
+def check_instrument(header: fits.Header) -> List[str]:
+    """
+    Remind the user to register if the instrument is not a known SOLARNET instrument.
+
+    Parameters
+    ----------
+    header : fits.Header
+        The FITS header to check for the ``INSTRUME`` keyword.
+
+    Returns
+    -------
+    findings : List[str]
+        A list containing a message if the instrument is not known; empty if it is known.
+
+    Notes
+    -----
+    If the ``INSTRUME`` keyword is missing or blank, no message is returned.
+    If the instrument is not in the known instruments list, a message is printed and returned.
+    """
+    instrume = header.get("INSTRUME")
+    # Check if INSTRUME is present and non-blank
+    if not isinstance(instrume, str) or not instrume.strip():
+        return []
+    # Get the context keywords from the header
+    header_context = _non_blank(header)
+
+    # Check for Matches between Known Instruments and Header Context Keywords
+    # This checks for case-insensitive but exact keyword set matches in the known instruments list
+    # If one or the other has a different set of keywords, it will not match.
+    if any(
+        _non_blank(entry) == header_context
+        for entry in _load_known_instruments().values()
+    ):
+        return []
+
+    # Message to add CONTEXT_KEYWORDS to the known instruments list if not found
+    instrument_key = "/".join(str(header[kw]).strip() for kw in header_context)
+    message = (
+        f"Instrument '{instrument_key}' is not in the list of instruments known to follow the "
+        "SOLARNET recommendations. Please contact prits-group@astro.uio.no or create an "
+        "issue at https://github.com/IHDE-Alliance/solarnet_metadata to have it added."
+    )
+    print(message)
+    return [message]
 
 
 def validate_fits_keyword_value_comment(
